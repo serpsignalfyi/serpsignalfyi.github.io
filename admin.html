@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>SerpSignal Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Admin console for two small apps: numbers first, then trends, then detail. Brand purple accent. */
+  --bg: #f6f5fa;
+  --panel: #ffffff;
+  --line: #e3e1ec;
+  --text: #1d1b26;
+  --muted: #6c6880;
+  --accent: #5b3fd6;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-num: "IBM Plex Mono", ui-monospace, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141319; --panel: #1d1c24; --line: #312f3c; --text: #efedf6; --muted: #9c98ad;
+    --accent: #a08cf5; --series-1: #338ced; --series-2: #e76624; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141319; --panel: #1d1c24; --line: #312f3c; --text: #efedf6; --muted: #9c98ad;
+  --accent: #a08cf5; --series-1: #338ced; --series-2: #e76624; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--text); font-family: var(--f-body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; display: grid; gap: 20px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+h1 { font-size: 22px; margin: 0; font-weight: 600; text-wrap: balance; }
+h2 { font-size: 16px; margin: 0 0 12px; font-weight: 600; }
+.sub { color: var(--muted); margin: 2px 0 0; font-size: 14px; }
+button, select, input { font: inherit; }
+button { cursor: pointer; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text); font-weight: 500; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 9px; overflow: hidden; background: var(--panel); }
+.seg button { border: 0; border-radius: 0; padding: 6px 12px; background: transparent; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.tile .label { color: var(--muted); font-size: 13px; }
+.tile .num { font-family: var(--f-num); font-size: 30px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.tile .note { color: var(--muted); font-size: 12px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 820px) { .grid2 { grid-template-columns: 1fr; } }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--muted); margin: -4px 0 8px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: var(--text); color: var(--panel); font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%); display: none; }
+.empty { color: var(--muted); font-size: 14px; padding: 20px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 500; }
+.tablewrap { overflow-x: auto; }
+.mono { font-family: var(--f-num); font-size: 13px; }
+.chip { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); margin-right: 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+.row label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+.row input { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); width: 150px; }
+.signin { max-width: 420px; margin: 80px auto; text-align: center; display: grid; gap: 14px; }
+.err { color: #c4302b; font-size: 14px; }
+.status { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main class="wrap" id="app">
+  <div class="signin card" id="signin">
+    <h1>SerpSignal Admin</h1>
+    <p class="sub">Sign in with the SerpSignal Google account to see usage for both apps.</p>
+    <div><button class="primary" id="signinBtn" type="button">Sign in with Google</button></div>
+    <p class="err" id="signinErr" hidden></p>
+  </div>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, getDocs, query, where, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const ADMIN = "serpsignal.fyi@gmail.com";
+const fb = initializeApp({ apiKey: "AIzaSyAdIqLgk5hO9jTphs_OAxkUEWIIaV79Hzs", authDomain: "serpsignal-78fca.firebaseapp.com", projectId: "serpsignal-78fca" });
+const auth = getAuth(fb);
+const db = getFirestore(fb);
+
+const APPS = { all: "Both apps", checker: "AI Visibility Checker", watcher: "Page Watcher" };
+const FEATURES = {
+  signin: "Sign in", panel_open: "Panel opened", ai_check: "AI check", ai_view_on: "See page as AI sees it",
+  gptbot_test: "GPTBot test", bulk_check: "Bulk check", tab_overview: "Overview tab", tab_ai: "AI view tab",
+  tab_headings: "Headings tab", tab_links: "Links tab", tab_images: "Images tab", tab_schema: "Schema tab", tab_social: "Social tab",
+};
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = (d) => d.toISOString().slice(0, 10);
+const nice = (s) => { const [y, m, d] = s.split("-"); return +d + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m - 1]; };
+const toDate = (v) => (v && v.toDate ? v.toDate() : v ? new Date(v) : null);
+
+let state = { app: "all", days: 30, users: [], usage: [], store: {} };
+
+// ---------- Sign in ----------
+const app = document.getElementById("app");
+function showSignin(msg) {
+  app.innerHTML = `<div class="signin card"><h1>SerpSignal Admin</h1>
+    <p class="sub">Sign in with the SerpSignal Google account to see usage for both apps.</p>
+    <div><button class="primary" id="signinBtn" type="button">Sign in with Google</button></div>
+    <p class="err" ${msg ? "" : "hidden"}>${esc(msg || "")}</p></div>`;
+  document.getElementById("signinBtn").onclick = async () => {
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); }
+    catch (e) { showSignin("Couldn't sign in: " + (e.code === "auth/unauthorized-domain" ? "this website isn't on Firebase's authorized domains list yet." : e.message)); }
+  };
+}
+onAuthStateChanged(auth, (u) => {
+  if (!u) return showSignin();
+  if (u.email !== ADMIN) { signOut(auth); return showSignin("This page is only for the SerpSignal account. You signed in as " + u.email + "."); }
+  load();
+});
+
+// ---------- Load ----------
+async function load() {
+  app.innerHTML = `<p class="status">Loading the numbers…</p>`;
+  try {
+    const since = day(new Date(Date.now() - 90 * 864e5));
+    const [us, ug, st] = await Promise.all([
+      getDocs(collection(db, "users")),
+      getDocs(query(collection(db, "usage"), where("date", ">=", since))),
+      getDoc(doc(db, "admin", "store")),
+    ]);
+    state.users = us.docs.map((d) => ({ uid: d.id, ...d.data() }));
+    state.usage = ug.docs.map((d) => d.data());
+    state.store = (st.exists() && st.data().installs) || {};
+    render();
+  } catch (e) {
+    app.innerHTML = `<div class="card"><p class="err">Couldn't load the data: ${esc(e.message)}</p><p class="sub">Check that the Firestore rules are published and you're signed in as ${ADMIN}.</p></div>`;
+  }
+}
+
+// ---------- Numbers ----------
+function compute() {
+  const inApp = (u) => state.app === "all" || (u.apps && u.apps[state.app]);
+  const users = state.users.filter(inApp);
+  const usage = state.usage.filter((r) => state.app === "all" || r.app === state.app);
+  const now = Date.now(), wk = now - 7 * 864e5;
+  const days = [];
+  for (let i = state.days - 1; i >= 0; i--) days.push(day(new Date(now - i * 864e5)));
+  const first = days[0];
+  const newPerDay = Object.fromEntries(days.map((d) => [d, 0]));
+  users.forEach((u) => { const f = toDate(u.firstSeen); if (f) { const k = day(f); if (k in newPerDay) newPerDay[k]++; } });
+  const activePerDay = Object.fromEntries(days.map((d) => [d, new Set()]));
+  const feat = {};
+  usage.forEach((r) => {
+    if (r.date in activePerDay) activePerDay[r.date].add(r.uid);
+    if (r.date >= first) for (const [k, v] of Object.entries(r.counts || {})) feat[k] = (feat[k] || 0) + Number(v || 0);
+  });
+  const weekStart = day(new Date(wk));
+  const active7 = new Set(usage.filter((r) => r.date >= weekStart).map((r) => r.uid)).size;
+  const new7 = users.filter((u) => { const f = toDate(u.firstSeen); return f && f.getTime() >= wk; }).length;
+  const uses7 = usage.filter((r) => r.date >= weekStart).reduce((s, r) => s + Object.entries(r.counts || {}).filter(([k]) => k !== "panel_open" && !k.startsWith("tab_")).reduce((a, [, v]) => a + Number(v || 0), 0), 0);
+  return {
+    users, days, active7, new7, uses7,
+    series: [
+      { name: "New sign-ups", color: "var(--series-1)", values: days.map((d) => newPerDay[d]) },
+      { name: "Active users", color: "var(--series-2)", values: days.map((d) => activePerDay[d].size) },
+    ],
+    feat: Object.entries(feat).sort((a, b) => b[1] - a[1]),
+  };
+}
+
+// ---------- Render ----------
+function render() {
+  const c = compute();
+  const storeWeeks = Object.keys(state.store).sort();
+  const lastInstalls = storeWeeks.length ? state.store[storeWeeks[storeWeeks.length - 1]] : null;
+  app.innerHTML = `
+    <header>
+      <div><h1>SerpSignal Admin</h1><p class="sub">Usage for both apps. Counts only: no emails, no pages checked.</p></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="App">${Object.entries(APPS).map(([k, v]) => `<button type="button" data-app="${k}" aria-pressed="${state.app === k}">${v}</button>`).join("")}</div>
+        <div class="seg" role="group" aria-label="Period">${[7, 30, 90].map((n) => `<button type="button" data-days="${n}" aria-pressed="${state.days === n}">${n} days</button>`).join("")}</div>
+        <button type="button" id="refresh">Refresh</button>
+        <button type="button" id="out">Sign out</button>
+      </div>
+    </header>
+    <section class="tiles">
+      ${tile("Total users", c.users.length, "Everyone who has signed in")}
+      ${tile("New this week", c.new7, "First seen in the last 7 days")}
+      ${tile("Active this week", c.active7, "Used an app in the last 7 days")}
+      ${tile("Feature uses this week", c.uses7, "Checks and tools, not panel opens")}
+      ${tile("Store installs", lastInstalls == null ? "-" : lastInstalls, storeWeeks.length ? "Typed in for week of " + nice(storeWeeks[storeWeeks.length - 1]) : "Type it in below")}
+    </section>
+    <section class="grid2">
+      <div class="card"><h2>Sign-ups and active users per day</h2>
+        <div class="legend">${c.series.map((s) => `<span><i style="background:${s.color}"></i>${s.name}</span>`).join("")}</div>
+        <div class="chart" id="lineChart"></div></div>
+      <div class="card"><h2>Most-used features (${state.days} days)</h2><div class="chart" id="barChart"></div></div>
+    </section>
+    <section class="card"><h2>Users</h2>
+      ${c.users.length ? `<div class="tablewrap"><table><thead><tr><th>User ID</th><th>Apps</th><th>First seen</th><th>Last seen</th><th>Version</th></tr></thead><tbody>
+      ${c.users.slice().sort((a, b) => (toDate(b.lastSeen) || 0) - (toDate(a.lastSeen) || 0)).map((u) => `<tr>
+        <td class="mono" title="${esc(u.uid)}">${esc(u.uid.slice(0, 8))}…</td>
+        <td>${Object.keys(u.apps || {}).map((a) => `<span class="chip">${esc(APPS[a] || a)}</span>`).join("")}</td>
+        <td>${fmtDT(toDate(u.firstSeen))}</td><td>${fmtDT(toDate(u.lastSeen))}</td><td class="mono">${esc(u.version || "")}</td></tr>`).join("")}
+      </tbody></table></div>
+      <p class="sub">To see who a user is, search the ID in Firebase Authentication. Users from before version 1.2.1 appear here after they update.</p>` : `<p class="empty">No users yet.</p>`}
+    </section>
+    <section class="card"><h2>Chrome Web Store installs</h2>
+      <p class="sub">The store can't send its numbers here, so type them in once a week from the store dashboard (Analytics).</p>
+      <div class="row" style="margin-top:10px">
+        <label for="wk">Week starting<input type="date" id="wk" value="${day(new Date(Date.now() - ((new Date().getDay() + 6) % 7) * 864e5))}"></label>
+        <label for="inst">Total installs<input type="number" id="inst" min="0" inputmode="numeric"></label>
+        <button class="primary" type="button" id="saveInst">Save</button>
+        <span class="status" id="instMsg"></span>
+      </div>
+      ${storeWeeks.length ? `<div class="tablewrap" style="margin-top:12px"><table><thead><tr><th>Week starting</th><th>Installs</th></tr></thead><tbody>
+        ${storeWeeks.slice().reverse().map((w) => `<tr><td>${nice(w)}</td><td>${esc(state.store[w])}</td></tr>`).join("")}</tbody></table></div>` : ""}
+    </section>`;
+
+  app.querySelectorAll("[data-app]").forEach((b) => (b.onclick = () => { state.app = b.dataset.app; render(); }));
+  app.querySelectorAll("[data-days]").forEach((b) => (b.onclick = () => { state.days = +b.dataset.days; render(); }));
+  document.getElementById("refresh").onclick = load;
+  document.getElementById("out").onclick = () => signOut(auth);
+  document.getElementById("saveInst").onclick = saveInstalls;
+  lineChart(document.getElementById("lineChart"), c.days, c.series);
+  barChart(document.getElementById("barChart"), c.feat);
+}
+function tile(label, n, note) { return `<div class="card tile"><div class="label">${esc(label)}</div><div class="num">${esc(n)}</div><div class="note">${esc(note)}</div></div>`; }
+function fmtDT(d) { return d ? d.toLocaleDateString(undefined, { day: "numeric", month: "short" }) + ", " + d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" }) : "-"; }
+
+async function saveInstalls() {
+  const w = document.getElementById("wk").value, n = document.getElementById("inst").value, msg = document.getElementById("instMsg");
+  if (!w || n === "") { msg.textContent = "Pick a week and type a number."; return; }
+  try {
+    await setDoc(doc(db, "admin", "store"), { installs: { [w]: Math.max(0, Math.round(+n)) } }, { merge: true });
+    state.store[w] = Math.max(0, Math.round(+n)); render();
+  } catch (e) { msg.textContent = "Couldn't save: " + e.message; }
+}
+
+// ---------- Charts (plain SVG, one axis, hover tooltips) ----------
+function niceMax(v) { if (v <= 4) return 4; const p = Math.pow(10, Math.floor(Math.log10(v))); return Math.ceil(v / p) * p; }
+function lineChart(el, days, series) {
+  const W = 520, H = 220, L = 32, R = 10, T = 10, B = 26;
+  const max = niceMax(Math.max(1, ...series.flatMap((s) => s.values)));
+  const x = (i) => L + (days.length === 1 ? 0 : (i * (W - L - R)) / (days.length - 1));
+  const y = (v) => T + (H - T - B) * (1 - v / max);
+  const ticks = [0, max / 2, max];
+  const every = Math.ceil(days.length / 6);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sign-ups and active users per day">`;
+  ticks.forEach((t) => { s += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L - 6}" y="${y(t) + 4}" font-size="11" text-anchor="end" fill="var(--muted)">${t}</text>`; });
+  days.forEach((d, i) => { if (i % every === 0 || i === days.length - 1) s += `<text x="${x(i)}" y="${H - 6}" font-size="11" text-anchor="middle" fill="var(--muted)">${nice(d)}</text>`; });
+  series.forEach((ser) => {
+    s += `<polyline fill="none" stroke="${ser.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${ser.values.map((v, i) => x(i) + "," + y(v)).join(" ")}"/>`;
+    const li = ser.values.length - 1;
+    s += `<circle cx="${x(li)}" cy="${y(ser.values[li])}" r="4" fill="${ser.color}" stroke="var(--panel)" stroke-width="2"/>`;
+  });
+  s += `<line id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  s += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/></svg><div class="tip"></div>`;
+  el.innerHTML = s;
+  const svg = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector("#xh");
+  el.querySelector("#hit").addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), px = ((e.clientX - r.left) / r.width) * W;
+    const i = Math.max(0, Math.min(days.length - 1, Math.round(((px - L) / (W - L - R)) * (days.length - 1))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    tip.innerHTML = `<b>${nice(days[i])}</b><br>${series.map((ser) => `${esc(ser.name)}: ${ser.values[i]}`).join("<br>")}`;
+    tip.style.left = (x(i) / W) * r.width + "px"; tip.style.top = (T / H) * r.height + 20 + "px"; tip.style.display = "block";
+  });
+  el.querySelector("#hit").addEventListener("mouseleave", () => { tip.style.display = "none"; xh.setAttribute("visibility", "hidden"); });
+}
+function barChart(el, feat) {
+  if (!feat.length) { el.innerHTML = `<p class="empty">No feature use in this period yet.</p>`; return; }
+  const rows = feat.slice(0, 10), W = 520, rowH = 24, LW = 170, H = rows.length * rowH + 6;
+  const max = Math.max(...rows.map((r) => r[1]));
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Most-used features">`;
+  rows.forEach(([k, v], i) => {
+    const w = Math.max(3, ((W - LW - 46) * v) / max), yy = i * rowH + 3;
+    s += `<text x="${LW - 10}" y="${yy + 15}" font-size="12" text-anchor="end" fill="var(--text)">${esc(FEATURES[k] || k)}</text>`;
+    s += `<rect x="${LW}" y="${yy + 3}" width="${w}" height="${rowH - 8}" rx="4" fill="var(--series-1)"><title>${esc(FEATURES[k] || k)}: ${v}</title></rect>`;
+    s += `<text x="${LW + w + 6}" y="${yy + 15}" font-size="12" fill="var(--muted)" font-variant-numeric="tabular-nums">${v}</text>`;
+  });
+  el.innerHTML = s + `</svg>`;
+}
+</script>
+</body>
+</html>
