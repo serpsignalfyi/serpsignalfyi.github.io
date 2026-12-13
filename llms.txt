@@ -1,0 +1,27 @@
+# SerpSignal
+
+> SerpSignal makes tools that show how search engines and AI assistants read web pages. Its first product, SEO & AI Visibility Checker, is a free Chrome extension.
+
+## SEO & AI Visibility Checker
+
+- [Home](https://serpsignal.fyi/): What the extension does and how to install it
+- [Features](https://serpsignal.fyi/features.html): Every check, tab by tab
+- [Chrome Web Store](https://chromewebstore.google.com/detail/pcnaiaiaplcemphjmmcakehgehcpgjcg): Install the extension (free)
+
+Key facts:
+- Scores how much of a page's text AI crawlers such as GPTBot and ClaudeBot can read in the raw HTML
+- Shows text, headings and links that only appear after JavaScript, and can hide or highlight them on the page
+- Checks robots.txt rules for 11 AI crawlers: GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended, Applebot-Extended, Meta-ExternalAgent, Bytespider, CCBot
+- Fetch as GPTBot test, llms.txt check, noai tags
+- Classic SEO tabs: Overview, Headings, Links, Images, Schema, Social
+- Bulk check for many URLs with sitemap discovery and CSV export
+- Free; pages are analysed in the browser and not sent to SerpSignal
+
+## Coming soon
+
+- Competitor Page Watcher: alerts when competitor pages are added or changed
+
+## Policies
+
+- [Privacy Policy](https://serpsignal.fyi/privacy.html)
+- [Terms of Service](https://serpsignal.fyi/terms.html)
