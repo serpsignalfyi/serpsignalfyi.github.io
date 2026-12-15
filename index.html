@@ -12,8 +12,8 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SEO &amp; AI Visibility Checker - See Your Page the Way AI Search Does | SerpSignal</title>
-<meta name="description" content="Free Chrome extension: see what ChatGPT, Claude and Perplexity can read on any page. AI readability score, hidden JavaScript content, AI bot access, llms.txt and a full SEO check.">
+<title>Free AI Visibility Checker: See What ChatGPT Reads | SerpSignal</title>
+<meta name="description" content="Free Chrome extension that shows what ChatGPT, Claude and Perplexity can read on your page, what is hidden behind JavaScript, and which AI bots can reach it.">
 <link rel="canonical" href="https://serpsignal.fyi/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
@@ -53,6 +53,12 @@
     {
       "@type": "FAQPage",
       "mainEntity": [
+        { "@type": "Question", "name": "How do I check if ChatGPT can read my website?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Install the free SEO & AI Visibility Checker, open your page and run the AI view. It compares the raw HTML that ChatGPT's crawlers receive with the page you see, gives you a readability score and highlights every part they would miss. It also tells you whether GPTBot and OAI-SearchBot are allowed in your robots.txt." } },
+        { "@type": "Question", "name": "Is there a free AI SEO checker?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The SEO & AI Visibility Checker by SerpSignal is a free Chrome extension. It checks AI readability, AI bot access for 11 crawlers and llms.txt, plus classic on-page SEO, with no trial and no card." } },
+        { "@type": "Question", "name": "Why isn't my site showing in ChatGPT answers?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Common reasons are that your robots.txt blocks OAI-SearchBot or GPTBot, that your key content only loads with JavaScript so the crawler sees an empty page, or that your page does not answer the question clearly. Check the first two in a few seconds with the extension, then make sure each page answers one question plainly." } },
         { "@type": "Question", "name": "Can ChatGPT, Claude and Perplexity read JavaScript?",
           "acceptedAnswer": { "@type": "Answer", "text": "Most AI crawlers, such as GPTBot, ClaudeBot and PerplexityBot, read the raw HTML a server sends and do not run JavaScript. Content that only appears after scripts run, like some prices, reviews, tabs and FAQs, can be invisible to them. Google's crawler is different: it does render JavaScript." } },
         { "@type": "Question", "name": "What is the difference between GPTBot and OAI-SearchBot?",
@@ -70,7 +76,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 
@@ -87,7 +93,7 @@
     <div class="floaters" aria-hidden="true"><span class="fl f1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1.2" fill="currentColor"/><circle cx="15" cy="14" r="1.2" fill="currentColor"/><path d="M2 13v3M22 13v3"/></svg></span><span class="fl f2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span class="fl f3"><span class="h1tag">H1</span></span><span class="fl f4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2.3L22 19l-2.3.7L19 22l-.7-2.3L16 19l2.3-.7z"/></svg></span><span class="fl f5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="fl f6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span></div>
 
     <div class="wrap">
-      <h1><span class="label">SEO &amp; AI Visibility Checker<span class="vh">: </span></span> Your page looks fine. <em>AI search</em> may see half of it.</h1>
+      <h1><span class="label">Free AI Visibility Checker<span class="vh">: </span></span> Your page looks fine. <em>AI search</em> may see half of it.</h1>
       <p class="sub">ChatGPT, Claude and Perplexity read only the raw HTML. This free Chrome extension shows exactly what they miss, which AI bots can reach your site, and every SEO basic, in one click.</p>
       <div class="cta-row">
         <a class="store-btn" href="https://chromewebstore.google.com/detail/pcnaiaiaplcemphjmmcakehgehcpgjcg">
@@ -123,6 +129,7 @@
             <li>Hidden text blocks, headings and links that need JavaScript</li>
             <li>Title, meta description and canonical checked in the raw HTML</li>
           </ul>
+          <a class="text-link" href="features.html#readability">How the AI readability score works →</a>
         </div>
         <div class="pane"><img src="img/ai-score.webp" width="724" height="774" loading="lazy" alt="AI readability score panel"></div>
       </div>
@@ -137,6 +144,7 @@
             <li>Step through each part with the arrows, "3 / 12"</li>
             <li>Turn it off and the page goes back to normal, no reload</li>
           </ul>
+          <a class="text-link" href="features.html#see-as-ai">More on seeing a page as AI does →</a>
         </div>
         <div class="pane"><img src="img/ai-view-on.webp" width="702" height="708" loading="lazy" alt="See page as AI sees it switched on, with hidden parts highlighted"></div>
       </div>
@@ -151,6 +159,7 @@
             <li>Canonical, meta robots, headings, links and image alt text</li>
             <li>Schema and social tags, plus a bulk check for many URLs</li>
           </ul>
+          <a class="text-link" href="features.html#seo-tabs">See all 7 SEO tabs →</a>
         </div>
         <div class="pane"><img src="img/seo-overview.webp" width="724" height="772" loading="lazy" alt="SEO overview tab flagging two H1 headings and a missing canonical"></div>
       </div>
@@ -161,10 +170,10 @@
     <div class="wrap">
       <h2>AI crawler checks most SEO tools skip</h2>
       <div class="list">
-        <div><h3>AI bot access</h3><p>robots.txt rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and more.</p></div>
+        <div><h3>AI bot access</h3><p>robots.txt rules for GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended and more. <a href="features.html#crawler-checks">See all 11 bots</a></p></div>
         <div><h3>Fetch as GPTBot</h3><p>Requests the page with GPTBot's user-agent, so you see what an AI crawler actually receives.</p></div>
         <div><h3>llms.txt and llms-full.txt</h3><p>Whether the site has them, and what they contain.</p></div>
-        <div><h3>Bulk check</h3><p>Paste URLs or read a sitemap, check titles and meta descriptions at once, and export to CSV.</p></div>
+        <div><h3>Bulk check</h3><p>Paste URLs or read a sitemap, check titles and meta descriptions at once, and export to CSV. <a href="features.html#bulk-check">How bulk check works</a></p></div>
       </div>
     </div>
   </section>
@@ -177,6 +186,39 @@
         <li><h3>Open any page</h3><p>Click the icon, open AI view and run the check.</p></li>
         <li><h3>Fix what AI misses</h3><p>Move the hidden parts into the HTML, then check again.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="more who" id="who">
+    <div class="wrap">
+      <h2>Who the AI visibility checker is for</h2>
+      <div class="list">
+        <div><h3>SEO specialists</h3><p>Audit client and competitor pages for AI search, not just Google, and show what GPTBot or ClaudeBot actually receives.</p></div>
+        <div><h3>Content marketers</h3><p>Check that your key copy, FAQs and prices are in the HTML before you publish, so AI answers can quote them.</p></div>
+        <div><h3>Developers</h3><p>Find which components only render with JavaScript and confirm the fix with a second check.</p></div>
+        <div><h3>Founders and site owners</h3><p>Find out in seconds why your site may not show up in ChatGPT or Perplexity answers, without hiring an audit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="wrap">
+      <h2>How is this different from other SEO extensions?</h2>
+      <p class="intro">Most SEO extensions read the page after JavaScript has run, the way you see it. AI crawlers usually read only the raw HTML. This extension checks both.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Check</th><th scope="col">Typical SEO extension</th><th scope="col">SEO &amp; AI Visibility Checker</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Title, meta, headings, links</th><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Share of the page AI crawlers can read</th><td>No</td><td>Yes, as a score</td></tr>
+            <tr><th scope="row">Content hidden behind JavaScript</th><td>No</td><td>Yes, highlighted on the page</td></tr>
+            <tr><th scope="row">AI bots allowed in robots.txt</th><td>Rarely</td><td>Yes, 11 bots</td></tr>
+            <tr><th scope="row">Fetch the page as GPTBot</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">llms.txt check</th><td>No</td><td>Yes</td></tr>
+            <tr><th scope="row">Price</th><td>Often paid</td><td>Free</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -217,7 +259,10 @@
     <div class="wrap">
       <h2>Questions people ask about <em>AI search</em></h2>
       <div>
-        <details open><summary><h3>Can ChatGPT, Claude and Perplexity read JavaScript?</h3></summary><p>Most AI crawlers, such as GPTBot, ClaudeBot and PerplexityBot, read the raw HTML a server sends and do not run JavaScript. Content that only appears after scripts run, like some prices, reviews, tabs and FAQs, can be invisible to them. Google's crawler is different: it does render JavaScript.</p></details>
+        <details open><summary><h3>How do I check if ChatGPT can read my website?</h3></summary><p>Install the free SEO &amp; AI Visibility Checker, open your page and run the AI view. It compares the raw HTML that ChatGPT's crawlers receive with the page you see, gives you a readability score and highlights every part they would miss. It also tells you whether GPTBot and OAI-SearchBot are allowed in your robots.txt.</p></details>
+        <details><summary><h3>Is there a free AI SEO checker?</h3></summary><p>Yes. The SEO &amp; AI Visibility Checker by SerpSignal is a free Chrome extension. It checks AI readability, AI bot access for 11 crawlers and llms.txt, plus classic on-page SEO, with no trial and no card.</p></details>
+        <details><summary><h3>Why isn't my site showing in ChatGPT answers?</h3></summary><p>Common reasons are that your robots.txt blocks OAI-SearchBot or GPTBot, that your key content only loads with JavaScript so the crawler sees an empty page, or that your page does not answer the question clearly. Check the first two in a few seconds with the extension, then make sure each page answers one question plainly.</p></details>
+        <details><summary><h3>Can ChatGPT, Claude and Perplexity read JavaScript?</h3></summary><p>Most AI crawlers, such as GPTBot, ClaudeBot and PerplexityBot, read the raw HTML a server sends and do not run JavaScript. Content that only appears after scripts run, like some prices, reviews, tabs and FAQs, can be invisible to them. Google's crawler is different: it does render JavaScript.</p></details>
         <details><summary><h3>What is the difference between GPTBot and OAI-SearchBot?</h3></summary><p>OpenAI uses GPTBot to collect content for training its models and OAI-SearchBot for ChatGPT search results. They are controlled separately in robots.txt, so blocking one does not block the other.</p></details>
         <details><summary><h3>What is llms.txt and do I need it?</h3></summary><p>llms.txt is a proposed file at the root of a website that gives AI tools a short, plain-text summary of the site and its key pages. Not every AI tool uses it yet, but it is quick to add. The extension checks whether a site has llms.txt and llms-full.txt.</p></details>
         <details><summary><h3>How can I check if AI can read my page without a tool?</h3></summary><p>Open the page, press Ctrl+U (Cmd+Option+U on Mac) to see the raw HTML, and search for your main text, prices or FAQs. If they are not there, most AI crawlers will not see them either. The extension does this automatically and highlights every missing part on the page.</p></details>
