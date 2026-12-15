@@ -301,3 +301,11 @@ html { scroll-padding-top: 110px; }
 .ai-btn.share { background: transparent; color: var(--violet); border-color: #d9d1ff; }
 .ai-btn.share svg { width: 14px; height: 14px; }
 .doc-head + .doc-sec { padding-top: 72px; }
+
+/* Store-style install button (matches iShort: 60px tall, 30px icon) */
+.store-btn { display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 22px; background: #000; color: #fff; text-decoration: none; border-radius: 12px; box-sizing: border-box; }
+.store-btn:hover { background: #1a1a1f; }
+.store-btn img { width: 30px; height: 30px; flex: none; display: block; }
+.store-btn span { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+.store-btn small { font-size: 11px; color: #aaa; font-weight: 400; }
+.store-btn b { font-size: 16.5px; font-weight: 600; }
