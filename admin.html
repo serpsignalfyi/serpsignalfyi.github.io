@@ -184,7 +184,7 @@ function render() {
   const lastInstalls = storeWeeks.length ? state.store[storeWeeks[storeWeeks.length - 1]] : null;
   app.innerHTML = `
     <header>
-      <div><h1>SerpSignal Admin</h1><p class="sub">Usage for both apps. Counts only: no emails, no pages checked.</p></div>
+      <div><h1>SerpSignal Admin</h1><p class="sub">Usage for both apps. Never the pages people check. Emails show only for users who accepted the privacy update.</p></div>
       <div class="controls">
         <div class="seg" role="group" aria-label="App">${Object.entries(APPS).map(([k, v]) => `<button type="button" data-app="${k}" aria-pressed="${state.app === k}">${v}</button>`).join("")}</div>
         <div class="seg" role="group" aria-label="Period">${[7, 30, 90].map((n) => `<button type="button" data-days="${n}" aria-pressed="${state.days === n}">${n} days</button>`).join("")}</div>
@@ -206,13 +206,13 @@ function render() {
       <div class="card"><h2>Most-used features (${state.days} days)</h2><div class="chart" id="barChart"></div></div>
     </section>
     <section class="card"><h2>Users</h2>
-      ${c.users.length ? `<div class="tablewrap"><table><thead><tr><th>User ID</th><th>Apps</th><th>First seen</th><th>Last seen</th><th>Version</th></tr></thead><tbody>
+      ${c.users.length ? `<div class="tablewrap"><table><thead><tr><th>User</th><th>Apps</th><th>First seen</th><th>Last seen</th><th>Version</th></tr></thead><tbody>
       ${c.users.slice().sort((a, b) => (toDate(b.lastSeen) || 0) - (toDate(a.lastSeen) || 0)).map((u) => `<tr>
-        <td class="mono" title="${esc(u.uid)}">${esc(u.uid.slice(0, 8))}…</td>
+        <td>${u.email ? `<a href="mailto:${esc(u.email)}">${esc(u.email)}</a>` : `<span class="mono" title="${esc(u.uid)}">${esc(u.uid.slice(0, 8))}…</span> <span class="sub">not yet accepted</span>`}</td>
         <td>${Object.keys(u.apps || {}).map((a) => `<span class="chip">${esc(APPS[a] || a)}</span>`).join("")}</td>
         <td>${fmtDT(toDate(u.firstSeen))}</td><td>${fmtDT(toDate(u.lastSeen))}</td><td class="mono">${esc(u.version || "")}</td></tr>`).join("")}
       </tbody></table></div>
-      <p class="sub">To see who a user is, search the ID in Firebase Authentication. Users from before version 1.2.1 appear here after they update.</p>` : `<p class="empty">No users yet.</p>`}
+      <p class="sub">Emails appear once a user opens the extension (version 1.2.2 or newer) and clicks "Got it" on the privacy update. Until then, search the ID in Firebase Authentication.</p>` : `<p class="empty">No users yet.</p>`}
     </section>
     <section class="card"><h2>Chrome Web Store installs</h2>
       <p class="sub">The store can't send its numbers here, so type them in once a week from the store dashboard (Analytics).</p>
