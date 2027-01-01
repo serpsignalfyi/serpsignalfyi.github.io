@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6Z5Q9YMN8C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6Z5Q9YMN8C', { allow_google_signals: false, allow_ad_personalization_signals: false });
+</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Competitor Page Watcher: Alerts When a Competitor Changes a Page | SerpSignal</title>
+<meta name="description" content="Watch competitor pricing, homepage and feature pages. Get one email when their title, headings, buttons or prices change, with only the changed words highlighted. Free for 5 pages.">
+<link rel="canonical" href="https://serpsignal.fyi/page-watcher.html">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Know when a competitor changes a page | SerpSignal Page Watcher">
+<meta property="og:description" content="Daily checks of competitor pages. See only the changed words: titles, headings, buttons, prices and schema. Free for 5 pages.">
+<meta property="og:url" content="https://serpsignal.fyi/page-watcher.html">
+<meta property="og:image" content="https://serpsignal.fyi/img/pw-app.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@SerpSignal">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Page Watcher by SerpSignal",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://serpsignal.fyi/page-watcher.html",
+      "description": "Watches competitor web pages once a day and emails you when the title, meta description, headings, buttons, prices, schema, canonical or robots tag change, showing only the changed words.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "description": "Free plan: 5 pages, checked once a day" },
+      "publisher": { "@id": "https://serpsignal.fyi/#org" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "How do I track changes on a competitor's website?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Type your competitor's website into Page Watcher. It finds their pricing, features and other key pages, you pick up to 5 and sign in with Google. Each page is checked once a day, and you get one email on days something changed, showing only the changed words." } },
+        { "@type": "Question", "name": "What does Page Watcher track?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The page title, meta description, H1 and H2 headings, button and call-to-action text, price text, schema types, canonical and robots tags." } },
+        { "@type": "Question", "name": "Will I get alerts for tiny changes like dates?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Changing years, 'updated 2 days ago' text and small number wobbles are ignored, and every change is checked twice before it is saved. Price changes are always reported." } },
+        { "@type": "Question", "name": "Is Page Watcher free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The free plan watches 5 pages, checked once a day, with the change history and daily email. No card is needed." } }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="site.css?v=8">
+<style>
+  /* Page Watcher page extras (uses site.css for everything else) */
+  .start-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--violet); color: #fff; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; box-shadow: 0 10px 26px rgba(91,63,214,.28); }
+  .start-btn:hover { background: #4b31c4; }
+  .start-btn small { font-weight: 500; opacity: .85; }
+  .hero .meta { color: var(--muted); font-size: 14px; margin: 16px 0 0; }
+  .hero .meta span + span::before { content: " · "; }
+  .hero-shot.pw img { width: 86%; max-width: 1080px; border-radius: 14px 14px 0 0; }
+  .row .pane img { width: 100%; display: block; }
+  @media (max-width: 760px) { .hero-shot.pw .frame { padding: 16px 12px 0; border-radius: 18px 18px 0 0; } .hero-shot.pw img { width: 100%; } }
+  .noise { background: #fff; border: 1px solid var(--rule); border-radius: 16px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(40,24,110,.10); font-size: 15px; }
+  .noise h4 { margin: 0 0 10px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; font-weight: 500; }
+  .noise .ign h4 { color: var(--muted); }
+  .noise .alr h4 { color: var(--violet); }
+  .noise ul { list-style: none; margin: 0; padding: 0; }
+  .noise li { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--rule); }
+  .noise li:first-child { border-top: 0; }
+  .noise .ign li { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(94,90,107,.45); }
+  .noise .alr { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--rule); }
+  .noise .alr li { font-weight: 600; }
+  .noise .x { width: 22px; height: 22px; flex: none; border-radius: 50%; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; text-decoration: none; }
+  .noise .ign .x { background: #f1f0f3; color: var(--muted); }
+  .noise .alr .x { background: var(--violet); color: #fff; }
+  .tracklist { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tracklist div { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 16px 18px; }
+  .tracklist b { display: block; font-size: 16px; }
+  .tracklist span { color: var(--muted); font-size: 14px; line-height: 1.45; display: block; margin-top: 4px; }
+  @media (max-width: 900px) { .tracklist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .tracklist { grid-template-columns: 1fr; } }
+  .pricing { padding: 84px 0; background: var(--violet-tint); }
+  .pricing h2 { font-size: clamp(34px, 4vw, 50px); text-align: center; }
+  .pricing .intro { text-align: center; color: var(--muted); font-size: 18px; margin: 14px auto 36px; max-width: 38em; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 900px; margin: 0 auto; align-items: stretch; }
+  .plan { background: #fff; border: 1px solid var(--rule); border-radius: 22px; padding: 30px; display: flex; flex-direction: column; }
+  .plan.pro { border: 2px solid var(--violet); box-shadow: 0 24px 60px rgba(91,63,214,.16); }
+  .plan h3 { margin: 0; font-size: 20px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .plan .tag { font-family: var(--f-mono); font-size: 12px; font-weight: 500; color: var(--violet); background: var(--violet-tint); border-radius: 999px; padding: 3px 10px; }
+  .plan .price { font-size: 46px; font-weight: 800; letter-spacing: -0.03em; margin: 14px 0 0; line-height: 1; }
+  .plan .price small { font-size: 16px; font-weight: 500; color: var(--muted); letter-spacing: 0; }
+  .plan .price s { font-size: 20px; color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .plan .for { color: var(--muted); font-size: 15px; margin: 10px 0 18px; }
+  .plan .ticks { flex: 1; margin: 0 0 22px; }
+  .plan .ticks li { font-size: 15px; }
+  .plan .soon { font-family: var(--f-mono); font-size: 11px; color: var(--muted); border: 1px solid var(--rule); border-radius: 999px; padding: 1px 7px; margin-left: 6px; white-space: nowrap; }
+  .plan .btn-p, .plan .btn-s { display: block; text-align: center; text-decoration: none; font-weight: 600; padding: 13px 18px; border-radius: 12px; }
+  .plan .btn-p { background: var(--violet); color: #fff; }
+  .plan .btn-p:hover { background: #4b31c4; }
+  .plan .btn-s { background: var(--ink); color: #fff; }
+  .plan .fine { font-size: 13px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+  .pricing .after { text-align: center; color: var(--muted); font-size: 15px; margin: 26px 0 0; }
+  @media (max-width: 760px) { .plans { grid-template-columns: 1fr; } }
+  .compare td:last-child { font-weight: 600; color: var(--ink); }
+
+  /* try it box */
+  .try { display: flex; gap: 10px; width: 100%; max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 6px; box-shadow: 0 14px 40px rgba(40,24,110,.12); }
+  .try input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 17px; padding: 10px 18px; color: var(--ink); }
+  .try input:focus { outline: none; }
+  .try:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-tint), 0 14px 40px rgba(40,24,110,.12); }
+  .try button { border: 0; background: var(--violet); color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 12px 28px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+  .try button:hover { background: #4b31c4; }
+  .try button:disabled { opacity: .7; cursor: wait; }
+    @media (max-width: 600px) { .try { flex-direction: column; border-radius: 18px; } .try button { width: 100%; } }
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="nav">
+  <a class="logo" href="./"><img src="img/icon128.png" alt="" width="30" height="30">SerpSignal</a>
+  <nav aria-label="Main">
+    <a href="./">AI Visibility Checker</a>
+    <a href="page-watcher.html" aria-current="page">Page Watcher</a>
+    <a href="#pricing">Pricing</a>
+    <a class="install" href="https://app.serpsignal.fyi/">Start free</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1><span class="label">Competitor Page Watcher<span class="vh">: </span></span> Know when a competitor <em>changes a page</em>.</h1>
+      <p class="sub">Add their pricing, homepage or feature pages. We check them every day and send one email when something changes, showing only the words that changed.</p>
+      <form class="try" id="try" novalidate>
+        <label class="vh" for="try-url">Competitor website</label>
+        <input id="try-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Enter your competitor's website, e.g. competitor.com" required>
+        <button type="submit" id="try-btn">Start watching</button>
+      </form>
+      <p class="meta"><span>Free for 5 pages</span><span>No card</span><span>Pick the pages to watch in the next step</span></p>
+    </div>
+    <div class="hero-shot pw wrap">
+      <div class="frame"><img src="img/pw-app.webp" width="1400" height="875" alt="Page Watcher showing a competitor's price change from $12 to $15 per seat and a new headline, with the changed words highlighted"></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat s1"><span class="tag">Tracked</span><b>8</b><span>parts of every page, from title to prices</span></div>
+      <div class="stat s2"><span class="tag">Checks</span><b>Daily</b><span>plus a Check now button when you need it</span></div>
+      <div class="stat s3"><span class="tag">Alerts</span><b>1 email</b><span>a day, only on days something changed</span></div>
+      <div class="stat s4"><span class="tag">Price</span><b>Free</b><span>for 5 pages, no card</span></div>
+    </div>
+  </div>
+
+  <section class="rows" id="how">
+    <div class="wrap">
+      <div class="row">
+        <div class="copy">
+          <span class="label">Only what changed</span>
+          <h2>See the change, <em>not the whole page</em></h2>
+          <p>No scrolling through two versions of a page. Page Watcher shows the old and new text side by side, with the changed words highlighted.</p>
+          <ul class="ticks">
+            <li>Prices, buttons and headlines, word by word</li>
+            <li>Lists split into added, removed and changed</li>
+            <li>Full history for every page you watch</li>
+          </ul>
+        </div>
+        <div class="pane"><img src="img/pw-history.webp" width="900" height="633" loading="lazy" alt="Change history for a competitor pricing page: price, button text and title changes"></div>
+      </div>
+
+      <div class="row flip">
+        <div class="copy">
+          <span class="label">One daily email</span>
+          <h2>Changes come <em>to your inbox</em></h2>
+          <p>One email a day, and only on days something changed. Quiet days mean no email at all.</p>
+          <ul class="ticks">
+            <li>All your pages in one short email</li>
+            <li>Turn it off any time in Settings</li>
+            <li>Need it now? Press Check now and see the result in about a minute</li>
+          </ul>
+        </div>
+        <div class="pane"><img src="img/pw-email.webp" width="720" height="888" loading="lazy" alt="The daily change email, showing 3 changes on 2 competitor pages"></div>
+      </div>
+
+      <div class="row">
+        <div class="copy">
+          <span class="label">No false alarms</span>
+          <h2>Real changes only, <em>no noise</em></h2>
+          <p>Pages change all the time in ways that don't matter. We ignore those, and check every change twice before we tell you.</p>
+          <ul class="ticks">
+            <li>Copyright years and "2 days ago" text are ignored</li>
+            <li>Small number wobbles, like review counts, are ignored</li>
+            <li>Price changes are always reported</li>
+          </ul>
+        </div>
+        <div class="pane">
+          <div class="noise" role="img" aria-label="Examples of ignored and reported changes">
+            <div class="ign"><h4>Ignored</h4>
+              <ul>
+                <li><span class="x">✕</span>© 2026 → © 2027</li>
+                <li><span class="x">✕</span>Updated 2 days ago → Updated 3 days ago</li>
+                <li><span class="x">✕</span>1,203 reviews → 1,207 reviews</li>
+                <li><span class="x">✕</span>Same buttons, new order</li>
+              </ul>
+            </div>
+            <div class="alr"><h4>Reported</h4>
+              <ul>
+                <li><span class="x">✓</span>$12 per seat → $15 per seat</li>
+                <li><span class="x">✓</span>Start trial → Start free</li>
+                <li><span class="x">✓</span>New H2: "Built for agencies"</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="tracked">
+    <div class="wrap">
+      <h2>What we track on every page</h2>
+      <div class="tracklist">
+        <div><b>Title</b><span>What shows in Google results and the browser tab</span></div>
+        <div><b>Meta description</b><span>The summary under the title in Google</span></div>
+        <div><b>H1 and H2 headings</b><span>Often the first sign of new messaging</span></div>
+        <div><b>Buttons and CTAs</b><span>"Start free", "Book a demo", added or reworded</span></div>
+        <div><b>Prices</b><span>Any price text, like "$19/mo" or "Free for 3 users"</span></div>
+        <div><b>Schema</b><span>Product, FAQ, Review and other types</span></div>
+        <div><b>Canonical</b><span>Which address is the main version of the page</span></div>
+        <div><b>Robots</b><span>Whether the page asks Google to index it</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="wrap">
+      <h2>Start in three steps</h2>
+      <ol>
+        <li><h3>Sign in with Google</h3><p>No card, no setup. You land straight on your pages.</p></li>
+        <li><h3>Paste a competitor page</h3><p>Their pricing page is the best place to start. The first check runs in about a minute.</p></li>
+        <li><h3>Get only the changes</h3><p>We check every day and email you when something changes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="more who" id="who">
+    <div class="wrap">
+      <h2>Who uses Page Watcher</h2>
+      <div class="list">
+        <div><h3>SEO specialists</h3><p>Spot when a competitor rewrites titles, headings or schema on the pages that outrank you.</p></div>
+        <div><h3>Product marketers</h3><p>Know the day a competitor changes their pricing, plans or main message.</p></div>
+        <div><h3>Founders</h3><p>Keep an eye on a few rivals without opening their sites every morning.</p></div>
+        <div><h3>Agencies</h3><p>Watch your clients' competitors and bring real changes to your next report.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="wrap">
+      <h2>Why not just check by hand?</h2>
+      <p class="intro">You can. It just takes time every day, and small changes are easy to miss.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col"></th><th scope="col">Checking by hand</th><th scope="col">Page Watcher</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Time each day</th><td>Minutes per competitor</td><td>None, it runs on its own</td></tr>
+            <tr><th scope="row">Small wording changes</th><td>Easy to miss</td><td>Highlighted word by word</td></tr>
+            <tr><th scope="row">Title, meta, schema, canonical</th><td>Need the page source</td><td>Checked for you</td></tr>
+            <tr><th scope="row">History of past changes</th><td>Only if you save copies</td><td>Kept for every page</td></tr>
+            <tr><th scope="row">Alerts</th><td>None</td><td>One email on days something changed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="wrap">
+      <h2>Simple <em>pricing</em></h2>
+      <p class="intro">Start free. Pro is opening soon, and the first 50 people get it at a founding price that never goes up.</p>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free</h3>
+          <p class="price">$0<small>/month</small></p>
+          <p class="for">For keeping an eye on a few competitors.</p>
+          <ul class="ticks">
+            <li>5 pages, checked once a day</li>
+            <li>Only-what-changed view and full history</li>
+            <li>One daily email on days with changes</li>
+            <li>Check now, any time</li>
+          </ul>
+          <a class="btn-s" href="https://app.serpsignal.fyi/">Start free</a>
+          <p class="fine">No card needed</p>
+        </div>
+        <div class="plan pro">
+          <h3>Pro <span class="tag">founding offer</span></h3>
+          <p class="price">$9<small>/month</small><s>$19</s></p>
+          <p class="for">Locked for life for the first 50 people.</p>
+          <ul class="ticks">
+            <li>25 pages, checked every 6 hours</li>
+            <li>Everything in Free</li>
+            <li>Slack and webhooks<span class="soon">January</span></li>
+            <li>Screenshots of the change<span class="soon">January</span></li>
+            <li>AI summary of why it matters<span class="soon">February</span></li>
+          </ul>
+          <a class="btn-p" href="mailto:hello@serpsignal.fyi?subject=Founding%20spot%20for%20Page%20Watcher%20Pro&body=Hi%2C%20please%20save%20me%20a%20founding%20spot%20for%20Pro%20at%20%249%2Fmonth.">Reserve my founding spot</a>
+          <p class="fine">No payment now. We'll email you when Pro opens.</p>
+        </div>
+      </div>
+      <p class="after">Prices in US dollars. Features marked with a month are on the way and not live yet.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <h2>Questions about <em>Page Watcher</em></h2>
+      <div>
+        <details open><summary><h3>How do I track changes on a competitor's website?</h3></summary><p>Type your competitor's website into the box at the top of this page. We find their pricing, features and other key pages, you pick up to 5, then sign in with Google. It is checked once a day, and you get one email on days something changed, showing only the changed words.</p></details>
+        <details><summary><h3>What does Page Watcher track?</h3></summary><p>The page title, meta description, H1 and H2 headings, button and call-to-action text, price text, schema types, canonical and robots tags.</p></details>
+        <details><summary><h3>Will I get alerts for tiny changes like dates?</h3></summary><p>No. Changing years, "updated 2 days ago" text and small number wobbles are ignored, and every change is checked twice before it is saved. Price changes are always reported.</p></details>
+        <details><summary><h3>How often are pages checked?</h3></summary><p>Once a day on the free plan, and you can press Check now on any page to check it straight away. Pro will check every 6 hours.</p></details>
+        <details><summary><h3>Can it watch any website?</h3></summary><p>It watches public pages that anyone can open without logging in. A few large sites block automated checks; if that happens, the page is marked "blocked" so you know.</p></details>
+        <details><summary><h3>Does the competitor know I'm watching?</h3></summary><p>No. Our checker visits the page once a day like any other visitor. Nothing is sent to the competitor.</p></details>
+        <details><summary><h3>Is Page Watcher free?</h3></summary><p>Yes. The free plan watches 5 pages, checked once a day, with the change history and daily email. No card is needed.</p></details>
+        <details><summary><h3>What happens to my data?</h3></summary><p>We store your email, the pages you add and the changes we find, so we can show your history and send your emails. We never sell your data. See our <a href="privacy.html">Privacy Policy</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="wrap">
+      <h2>Start with one <em>pricing page</em></h2>
+      <a class="start-btn" href="#try" onclick="setTimeout(function(){document.getElementById('try-url').focus()},300)">Enter a competitor's website</a>
+      <p class="privacy">Free for 5 pages. No card needed.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="./"><img src="img/icon128.png" alt="" width="30" height="30">SerpSignal</a>
+      <p class="small">Tools that show how search engines and AI read your pages.</p>
+    </div>
+    <div><p class="ft-head">Product</p><ul><li><a href="https://chromewebstore.google.com/detail/pcnaiaiaplcemphjmmcakehgehcpgjcg">AI Visibility Checker</a></li><li><a href="features.html">Features</a></li><li><a href="page-watcher.html">Page Watcher</a></li><li><a href="page-watcher.html#pricing">Pricing</a></li></ul></div>
+    <div><p class="ft-head">Follow</p><ul><li><a href="https://x.com/SerpSignal">X</a></li><li><a href="https://www.instagram.com/serpsignal/">Instagram</a></li></ul></div>
+    <div><p class="ft-head">Company</p><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="mailto:hello@serpsignal.fyi">Contact</a></li></ul></div>
+  </div>
+  <div class="wrap"><p class="small">© 2026 SerpSignal</p></div>
+</footer>
+<script>
+(function () {
+  var f = document.getElementById("try"), inp = document.getElementById("try-url");
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var site = inp.value.trim();
+    if (!site) { inp.focus(); return; }
+    try { gtag("event", "pw_try_start"); } catch (x) {}
+    location.href = "https://app.serpsignal.fyi/?site=" + encodeURIComponent(site);
+  });
+})();
+</script>
+<script>(function(){var t=document.querySelector(".topbar");function f(){t.classList.toggle("scrolled",scrollY>8)}addEventListener("scroll",f,{passive:true});f()})();</script>
+</body>
+</html>
