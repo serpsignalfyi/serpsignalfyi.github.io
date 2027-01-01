@@ -61,6 +61,53 @@
 <link rel="stylesheet" href="site.css?v=9">
 <style>
   /* Page Watcher page extras (uses site.css for everything else) */
+  /* How it works + Who it's for (visual cards) */
+  .pw-kicker { font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #5b3fd6; margin: 0 0 8px; }
+  .pw-steps { padding: 72px 0 80px; background: linear-gradient(180deg, rgba(91,63,214,.06), rgba(91,63,214,0)); }
+  .pw-steps h2, .pw-who h2 { font-size: clamp(30px, 3.4vw, 42px); margin: 0 0 32px; }
+  .pw-steps ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .pw-steps li { position: relative; background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: 18px 22px 24px; box-shadow: 0 10px 30px rgba(40,24,110,.06); transition: transform .2s, box-shadow .2s; }
+  .pw-steps li:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(40,24,110,.12); }
+  .pw-steps li + li::before { content: ""; position: absolute; left: -17px; top: 78px; width: 12px; height: 12px; border-top: 2px solid #c9bdf7; border-right: 2px solid #c9bdf7; transform: rotate(45deg); }
+  .pw-num { position: absolute; top: 146px; left: 22px; width: 32px; height: 32px; border-radius: 50%; background: var(--violet); color: #fff; font-weight: 700; font-size: 15px; display: grid; place-items: center; box-shadow: 0 0 0 5px #fff; }
+  .pw-steps h3 { font-size: 20px; margin: 26px 0 6px; }
+  .pw-steps li p { color: var(--muted); margin: 0; }
+  .pw-mock { height: 146px; margin: 0 -8px; border-radius: 14px; background: #f5f2ff; display: grid; place-items: center; padding: 14px; overflow: hidden; }
+  .m-input { display: flex; align-items: center; gap: 8px; width: 100%; background: #fff; border: 2px solid #b8a7f5; border-radius: 999px; padding: 5px 5px 5px 12px; box-shadow: 0 0 0 5px rgba(91,63,214,.08); font-size: 14px; }
+  .m-globe { color: var(--violet); display: grid; }
+  .m-globe svg { width: 16px; height: 16px; }
+  .m-typed { flex: 1; font-weight: 500; }
+  .m-caret { display: inline-block; width: 2px; height: 15px; background: var(--violet); margin-left: 2px; vertical-align: -2px; animation: mblink 1s steps(1) infinite; }
+  @keyframes mblink { 50% { opacity: 0; } }
+  .m-btn { background: var(--violet); color: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .m-list { width: 100%; background: #fff; border-radius: 12px; border: 1px solid var(--rule); font-size: 14px; }
+  .m-list div { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-top: 1px solid var(--rule); }
+  .m-list div:first-child { border-top: 0; }
+  .m-list b { width: 15px; height: 15px; border-radius: 4px; border: 1.5px solid #c4bfd0; flex: none; }
+  .m-list .on { background: #f7f4ff; font-weight: 600; }
+  .m-list .on b { background: var(--violet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-6' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center/12px no-repeat; border-color: var(--violet); }
+  .m-diff { width: 100%; background: #fff; border-radius: 12px; border: 1px solid var(--rule); padding: 10px 12px; font-size: 14px; display: grid; gap: 4px; }
+  .m-tag { justify-self: start; font-family: var(--f-mono); font-size: 10px; text-transform: uppercase; color: var(--violet); background: #efeaff; padding: 1px 7px; border-radius: 99px; }
+  .m-diff del { color: #c2413b; background: #fdecea; text-decoration: line-through; padding: 0 3px; border-radius: 4px; }
+  .m-diff ins { color: #1f7a4c; background: #e7f6ee; text-decoration: none; font-weight: 600; padding: 0 3px; border-radius: 4px; }
+  .pw-steps .pw-cta { margin: 34px 0 0; text-align: center; }
+  .pw-cta a { display: inline-block; color: var(--violet); font-weight: 600; text-decoration: none; border: 1.5px solid #cfc3fa; background: #fff; padding: 11px 22px; border-radius: 999px; }
+  .pw-cta a:hover { background: #f5f2ff; }
+  .pw-who { padding: 24px 0 80px; }
+  .pw-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .pw-cards > div { background: #fff; border: 1px solid var(--rule); border-radius: 20px; padding: 22px; transition: transform .2s, box-shadow .2s; }
+  .pw-cards > div:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(40,24,110,.10); }
+  .pw-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; }
+  .c1 .pw-ico { background: #efeaff; color: #5b3fd6; } .c2 .pw-ico { background: #e7f6ee; color: #1f7a4c; }
+  .c3 .pw-ico { background: #fff3e0; color: #b45f06; } .c4 .pw-ico { background: #e6f0fd; color: #1f5fb8; }
+  .pw-cards h3 { font-size: 18px; margin: 0 0 6px; }
+  .pw-cards p { color: var(--muted); margin: 0; font-size: 15px; }
+  .pw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px !important; }
+  .pw-tags span { font-size: 12px; background: #f4f3f6; color: var(--ink); border-radius: 99px; padding: 3px 10px; }
+  @media (max-width: 980px) { .pw-cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 760px) { .pw-steps ol, .pw-cards { grid-template-columns: 1fr; } .pw-steps li + li::before { display: none; } .pw-steps { padding: 56px 0 60px; } }
+  @media (prefers-reduced-motion: reduce) { .m-caret { animation: none; } .pw-steps li, .pw-cards > div { transition: none; } }
+
   .start-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--violet); color: #fff; text-decoration: none; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 17px; box-shadow: 0 10px 26px rgba(91,63,214,.28); }
   .start-btn:hover { background: #4b31c4; }
   .start-btn small { font-weight: 500; opacity: .85; }
@@ -251,25 +298,40 @@
     </div>
   </section>
 
-  <section class="steps">
+  <section class="pw-steps" id="start">
     <div class="wrap">
+      <p class="pw-kicker">How it works</p>
       <h2>Start in three steps</h2>
       <ol>
-        <li><h3>Enter a competitor's website</h3><p>Type their domain. We find their pricing, features and other key pages for you.</p></li>
-        <li><h3>Pick up to 5 pages</h3><p>Tick the pages you care about, then sign up with your email or Google. No card.</p></li>
-        <li><h3>Get only the changes</h3><p>The first check runs in about a minute. After that, one email a day, only when something changed.</p></li>
+        <li>
+          <div class="pw-mock" aria-hidden="true"><div class="m-input"><span class="m-globe"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span><span class="m-typed">rival.com<i class="m-caret"></i></span><span class="m-btn">Start</span></div></div>
+          <span class="pw-num">1</span>
+          <h3>Enter a competitor's website</h3><p>Type their domain. We find their pricing, features and other key pages for you.</p>
+        </li>
+        <li>
+          <div class="pw-mock" aria-hidden="true"><div class="m-list"><div class="on"><b></b>Homepage</div><div class="on"><b></b>Pricing</div><div><b></b>Features</div></div></div>
+          <span class="pw-num">2</span>
+          <h3>Pick up to 5 pages</h3><p>Tick the pages you care about, then sign up with your email or Google. No card.</p>
+        </li>
+        <li>
+          <div class="pw-mock" aria-hidden="true"><div class="m-diff"><span class="m-tag">Price</span><div><del>$12</del> <ins>$15</ins> per seat</div><span class="m-tag">Headline</span><div><del>Fast</del> <ins>AI-powered</ins> CRM</div></div></div>
+          <span class="pw-num">3</span>
+          <h3>Get only the changes</h3><p>The first check runs in about a minute. After that, one email a day, only when something changed.</p>
+        </li>
       </ol>
+      <p class="pw-cta"><a href="#try" onclick="setTimeout(function(){document.getElementById('try-url').focus()},300)">Try it with a competitor →</a></p>
     </div>
   </section>
 
-  <section class="more who" id="who">
+  <section class="pw-who" id="who">
     <div class="wrap">
+      <p class="pw-kicker">Who it's for</p>
       <h2>Who uses Page Watcher</h2>
-      <div class="list">
-        <div><h3>SEO specialists</h3><p>Spot when a competitor rewrites titles, headings or schema on the pages that outrank you.</p></div>
-        <div><h3>Product marketers</h3><p>Know the day a competitor changes their pricing, plans or main message.</p></div>
-        <div><h3>Founders</h3><p>Keep an eye on a few rivals without opening their sites every morning.</p></div>
-        <div><h3>Agencies</h3><p>Watch your clients' competitors and bring real changes to your next report.</p></div>
+      <div class="pw-cards">
+        <div class="c1"><span class="pw-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span><h3>SEO specialists</h3><p>Spot when a competitor rewrites titles, headings or schema on the pages that outrank you.</p><p class="pw-tags"><span>Titles</span><span>Headings</span><span>Schema</span></p></div>
+        <div class="c2"><span class="pw-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg></span><h3>Product marketers</h3><p>Know the day a competitor changes their pricing, plans or main message.</p><p class="pw-tags"><span>Prices</span><span>Plans</span><span>Headlines</span></p></div>
+        <div class="c3"><span class="pw-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg></span><h3>Founders</h3><p>Keep an eye on a few rivals without opening their sites every morning.</p><p class="pw-tags"><span>Homepage</span><span>Buttons</span><span>Offers</span></p></div>
+        <div class="c4"><span class="pw-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15V11M12 15V8M17 15v-2"/></svg></span><h3>Agencies</h3><p>Watch your clients' competitors and bring real changes to your next report.</p><p class="pw-tags"><span>History</span><span>Client reports</span></p></div>
       </div>
     </div>
   </section>
