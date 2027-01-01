@@ -113,14 +113,23 @@
   .compare td:last-child { font-weight: 600; color: var(--ink); }
 
   /* try it box */
-  .try { display: flex; gap: 10px; width: 100%; max-width: 680px; margin: 0 auto; background: #fff; border: 1px solid var(--rule); border-radius: 999px; padding: 6px; box-shadow: 0 14px 40px rgba(40,24,110,.12); }
-  .try input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 17px; padding: 10px 18px; color: var(--ink); }
+  .try { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 680px; margin: 0 auto; padding: 6px; border-radius: 999px; border: 2px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box, linear-gradient(120deg, #5b3fd6, #a48bff, #e3dcff, #5b3fd6) border-box; background-size: 100% 100%, 300% 100%;
+    box-shadow: 0 0 0 6px rgba(91,63,214,.08), 0 18px 50px rgba(91,63,214,.20); animation: tryborder 6s linear infinite, tryglow 2.6s ease-in-out infinite; }
+  @keyframes tryborder { to { background-position: 0 0, 300% 0; } }
+  @keyframes tryglow { 50% { box-shadow: 0 0 0 10px rgba(91,63,214,.12), 0 18px 50px rgba(91,63,214,.26); } }
+  .try .globe { flex: none; margin-left: 14px; color: var(--violet); display: grid; }
+  .try.shake { animation: tryshake .4s; }
+  @keyframes tryshake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .try { animation: none; } }
+  .try input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 17px; padding: 10px 10px 10px 4px; color: var(--ink); }
+  .try input::placeholder { color: #6f6a80; }
   .try input:focus { outline: none; }
-  .try:focus-within { border-color: var(--violet); box-shadow: 0 0 0 3px var(--violet-tint), 0 14px 40px rgba(40,24,110,.12); }
+  .try:focus-within { animation: tryborder 6s linear infinite; box-shadow: 0 0 0 5px rgba(91,63,214,.22), 0 18px 50px rgba(91,63,214,.26); }
   .try button { border: 0; background: var(--violet); color: #fff; font: inherit; font-weight: 600; font-size: 17px; padding: 12px 28px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
   .try button:hover { background: #4b31c4; }
   .try button:disabled { opacity: .7; cursor: wait; }
-    @media (max-width: 600px) { .try { flex-direction: column; border-radius: 18px; } .try button { width: 100%; } }
+    @media (max-width: 600px) { .try { flex-direction: column; align-items: stretch; border-radius: 18px; } .try .globe { display: none; } .try input { padding: 12px 14px; } .try button { width: 100%; } }
 </style>
 </head>
 <body>
@@ -142,7 +151,8 @@
       <p class="sub">Add their pricing, homepage or feature pages. We check them every day and send one email when something changes, showing only the words that changed.</p>
       <form class="try" id="try" novalidate>
         <label class="vh" for="try-url">Competitor website</label>
-        <input id="try-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Enter your competitor's website, e.g. competitor.com" required>
+        <span class="globe" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <input id="try-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Competitor's website" required>
         <button type="submit" id="try-btn">Start watching</button>
       </form>
       <p class="meta"><span>Free for 5 pages</span><span>No card</span><span>Pick the pages to watch in the next step</span></p>
@@ -360,10 +370,11 @@
 <script>
 (function () {
   var f = document.getElementById("try"), inp = document.getElementById("try-url");
+  if (window.matchMedia("(min-width: 900px) and (hover: hover)").matches && !location.hash) inp.focus({ preventScroll: true });   // laptop: cursor ready in the box
   f.addEventListener("submit", function (e) {
     e.preventDefault();
     var site = inp.value.trim();
-    if (!site) { inp.focus(); return; }
+    if (!site) { inp.focus(); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); return; }
     try { gtag("event", "pw_try_start"); } catch (x) {}
     location.href = "https://app.serpsignal.fyi/?site=" + encodeURIComponent(site);
   });
